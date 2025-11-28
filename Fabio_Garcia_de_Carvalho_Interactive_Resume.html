@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Resume | Fabio Garcia de Carvalho (V1.9 - Fixed)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 400px;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+                max-height: 300px;
+            }
+        }
+        .nav-btn {
+            transition: all 0.3s ease;
+        }
+        .nav-btn.active {
+            background-color: #2563eb; /* bg-blue-600 */
+            color: white;
+        }
+        /* Reusing timeline styles for skill topics */
+        .timeline-item {
+            border-left: 3px solid #d1d5db; /* border-gray-300 */
+            transition: border-color 0.3s ease;
+        }
+        .timeline-item:hover {
+            border-left-color: #2563eb; /* border-blue-600 */
+        }
+        .timeline-dot {
+            position: absolute;
+            left: -8px;
+            top: 1.25rem;
+            height: 1.25rem;
+            width: 1.25rem;
+            background-color: #d1d5db; /* bg-gray-300 */
+            border-radius: 9999px;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover .timeline-dot {
+            background-color: #2563eb; /* bg-blue-600 */
+            transform: scale(1.1);
+        }
+        .timeline-card-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
+        .timeline-card-body.open {
+            max-height: 1000px; /* Arbitrary high value */
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="bg-neutral-100 text-neutral-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <!-- Header -->
+        <header class="bg-white p-6 md:p-8 rounded-xl shadow-lg border border-neutral-200">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h1 class="text-3xl md:text-4xl font-bold text-blue-700">FABIO GARCIA DE CARVALHO</h1>
+                    <h2 class="text-xl md:text-2xl font-light text-neutral-600 mt-1">IT Infrastructure Architect | Endpoint Management & Cloud Solutions Expert</h2>
+                </div>
+                <div class="text-right mt-4 md:mt-0">
+                    <a href="mailto:fabio.garcia.carvalho@gmail.com" class="block text-neutral-700 hover:text-blue-600">fabio.garcia.carvalho@gmail.com; fabio.garcia.de.carvalho@gmail.com</a>
+                    <span class="block text-neutral-700">+55 11 93800-1400 | +55 11 94041-6868</span>
+                    <span class="block text-neutral-500 text-sm">São Paulo, Brazil (Seeking Remote/On Site/International Projects)</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="bg-white rounded-xl shadow-md my-6 p-2 flex justify-center flex-wrap gap-2">
+            <button class="nav-btn active w-full sm:w-auto text-sm md:text-base font-medium px-4 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100" data-target="summary">Professional Summary</button>
+            <button class="nav-btn w-full sm:w-auto text-sm md:text-base font-medium px-4 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100" data-target="experience">Experience Timeline</button>
+            <button class="nav-btn w-full sm:w-auto text-sm md:text-base font-medium px-4 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100" data-target="skills">Skills Deep Dive</button>
+            <button class="nav-btn w-full sm:w-auto text-sm md:text-base font-medium px-4 py-2 rounded-lg text-neutral-700 hover:bg-neutral-100" data-target="education">Education & Certs</button>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main id="content-area">
+
+            <!-- Summary Section -->
+            <section id="summary" class="content-section bg-white p-6 md:p-8 rounded-xl shadow-lg border border-neutral-200">
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">Professional Summary</h3>
+                <p class="text-base md:text-lg leading-relaxed text-neutral-700 mb-6" id="summary-text-area">
+                    Highly accomplished and results-driven IT Professional with **over 30 years of experience** specializing in IT Infrastructure Architecture, Endpoint Management, and large-scale IT Project Leadership. Proven expertise in designing, implementing, and administering complex global environments, including deep specialization in **Microsoft Azure, Intune, SCCM (Endpoint Configuration Manager), and Windows Server**. Ahead of virtualization projects moving servers to **VMWare and Hyper-V virtual environments**, including administration of **Storages EMC/DELL EMC and SHARP**. Adept at managing multi-disciplinary teams, overseeing global data center operations, ensuring ITIL compliance, and executing critical digital transformation projects, including ERP (SAP) implementations and tenant-to-tenant migrations. Fluent in English, Spanish, and Portuguese, and positioned for global project delivery.
+                </p>
+                
+                <h4 class="text-xl font-bold text-neutral-700 mb-4">Key Competencies</h4>
+                <div class="flex flex-wrap gap-2 mb-6">
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Endpoint Management (MECM/Intune/M365)</span>
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Cloud Architecture (Azure/AWS)</span>
+		    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Global Operations</span>
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Infrastructure & Server Administration</span>
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Project Leadership (ITIL/SAP)</span>
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Vendor Negotiation</span>
+		    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Virtualization Environment (VMWare/Hyper-V)</span>
+                    <span class="bg-blue-100 text-blue-800 text-sm font-medium px-3 py-1 rounded-full">Trilingual (EN/ES/PT)</span>
+                </div>
+
+                <!-- LLM Features -->
+                <div class="border-t border-neutral-200 pt-6">
+                    <h4 class="text-xl font-bold text-neutral-700 mb-4">✨ Instant LLM Insights for Recruiters</h4>
+                    <div class="flex flex-wrap gap-4">
+                        <button id="btn-strategic-overview" class="flex items-center bg-green-500 hover:bg-green-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out">
+                            ✨ Generate Strategic Overview
+                        </button>
+                        <button id="btn-international-fit" class="flex items-center bg-indigo-500 hover:bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md transition duration-300 ease-in-out">
+                            ✨ International Project Fit Analysis
+                        </button>
+                    </div>
+
+                    <div id="llm-output-container" class="mt-6 p-4 bg-neutral-50 rounded-lg border border-neutral-300 hidden">
+                        <p class="font-bold mb-2 text-neutral-800" id="llm-output-title"></p>
+                        <div id="llm-output-content" class="text-neutral-700 leading-relaxed"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Experience Timeline Section (Updated with 19 Roles) -->
+            <section id="experience" class="content-section hidden p-6 md:p-8">
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">Career Timeline (19 Distinct Roles)</h3>
+                <p class="text-base md:text-lg text-neutral-700 mb-8">
+                    This detailed timeline includes all long-term roles, consulting periods, and specific projects, demonstrating 30+ years of continuous growth and expertise in IT.
+                </p>
+                
+                <div class="relative">
+                    
+                    <!-- 1. SBM Offshore -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">12/2018 – Present</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SENIOR IT SOFTWARE SPECIALIST</h4>
+                                <p class="text-neutral-600">SBM OFFSHORE DO BRASIL LTDA</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Led the migration and administration of cloud-based endpoint environments using **Azure, Intune, and Autopilot** for modern device provisioning.</li>
+                                    <li>Architected and managed the delivery of application updates and OS systems across the global enterprise using an integrated system of Azure, Intune, and **SCCM/MECM**.</li>
+                                    <li>Identified and presented critical infrastructure improvements, including implementing **CMG (Cloud Management Gateway)**, SCOM, and Orchestrator solutions.</li>
+                                    <li>Provided expert **Tier 3/4 support** for all endpoint configuration, security policies, and application packaging/deployment issues globally.</li>
+                                    <li>Successfully enforced **IT security and compliance** standards within the environment, ensuring alignment with corporate governance policies.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 2. Messer Gases -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">05/2018 – 09/2024</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SENIOR IT INFRASTRUCTURE ANALYST</h4>
+                                <p class="text-neutral-600">MESSER GASES DO BRASIL LTDA</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Designed, migrated, and administered complex hybrid environments, including **Azure, AWS, SCCM**, and Office 365 services.</li>
+                                    <li>Managed and maintained large-scale **VMWare and Windows Server** (2012-2016) environments across local data centers.</li>
+                                    <li>Directed multiple IT management and implementation projects, including a major transition to Windows **VoIP CISCO/Teams** solutions.</li>
+                                    <li>Acted as a central point of contact for **major incidents (P1/P2)** and provided escalation support for server and network issues.</li>
+                                    <li>Implemented monitoring and alerting systems to ensure high availability and performance of critical infrastructure services.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. Garcia Informática Ltda (Consulting Block) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Jan 2015 – May 2018</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SENIOR IT CONSULTANT & MANAGER</h4>
+                                <p class="text-neutral-600">GARCIA INFORMÁTICA LTDA. (Consulting)</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Delivered comprehensive cloud migration projects across **Azure, AWS, and Office 365** platforms.</li>
+                                    <li>Implemented critical IT infrastructure solutions including **IP PBX (3CX), SCCM**, and various virtualization platforms (Hyper-V/VMWare).</li>
+                                    <li>Managed end-to-end client consulting relationships, including system tuning and deployment of complex solutions.</li>
+                                    <li>Designed and successfully migrated multiple **Office 365 environments** for business clients.</li>
+                                    <li>Led major infrastructure upgrades and negotiated complex contracts with various **ISP (Internet Service Provider)** vendors.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 4. Amil Assistência Médica Internacional (Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Jun 2015 – Nov 2015</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SENIOR ASSESSMENT ANALYST</h4>
+                                <p class="text-neutral-600">Amil Assistência Médica Internacional</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Coordinated the full deployment cycle of **HP assessment tools** within the enterprise infrastructure.</li>
+                                    <li>Managed relationships with key **suppliers and oversaw procurement** processes related to assessment tools.</li>
+                                    <li>Designed and rigorously implemented new assessment routines to improve operational visibility.</li>
+                                    <li>Acted as the central focal point for all aspects of the assessment tool project implementation.</li>
+                                    <li>Validated and ensured the seamless integration of assessment tools into the production environment.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. Softtek Tecnologia da Informação (Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Nov 2014 – May 2015</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SR. SAFETY INFORMATION SPECIALIST</h4>
+                                <p class="text-neutral-600">Softtek Tecnologia da Informação</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Conducted thorough reviews of the infrastructure and development environments for safety and compliance.</li>
+                                    <li>Validated all production and deployment procedures to ensure adherence to best practices.</li>
+                                    <li>Analyzed quality documentation and strictly managed the **change control** process.</li>
+                                    <li>Coordinated and chaired the change management committee for approval of all system changes.</li>
+                                    <li>Managed end-to-end release and deployment processes for critical enterprise applications.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6. Pearson do Brasil -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Nov 2013 – Sep 2014</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SR. INFRASTRUCTURE PROJECT MANAGER</h4>
+                                <p class="text-neutral-600">Pearson do Brasil</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Managed multidisciplinary infrastructure project teams, serving as a key liaison for technical staff.</li>
+                                    <li>Oversaw **SCCM deployments** for client machines and coordinated actions with technical vendors.</li>
+                                    <li>Directed daily operations for server, printer, and mobile circuit infrastructures.</li>
+                                    <li>Successfully negotiated contracts and service agreements, optimizing costs and delivery schedules.</li>
+                                    <li>Supervised and mentored junior analysts and contracted personnel on project execution.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 7. Arvos do Brasil (Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Oct 2013 – Nov 2013</span>
+                                <h4 class="text-xl font-bold text-neutral-800">PROJECT MANAGER</h4>
+                                <p class="text-neutral-600">Arvos do Brasil</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Managed project documentation structured around **SCRUM methodologies**.</li>
+                                    <li>Administered the **Windows Server and TFS (Team Foundation Server)** environments.</li>
+                                    <li>Planned and coordinated detailed setups for datacenter lab, homologation, and production environments.</li>
+                                    <li>Created compelling proposals and documentation for new infrastructure projects.</li>
+                                    <li>Negotiated and managed project timelines and specific deliverable targets.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 8. Kipany -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">May 2011 – May 2012</span>
+                                <h4 class="text-xl font-bold text-neutral-800">IT INFRASTRUCTURE MANAGER</h4>
+                                <p class="text-neutral-600">Kipany</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Managed daily datacenter operations and was responsible for **SCCM deployments**.</li>
+                                    <li>Led successful virtualization projects utilizing both **Hyper-V and VMware** platforms.</li>
+                                    <li>Coordinated all technical actions and contracts with hardware and software vendors.</li>
+                                    <li>Administered core services including **Windows Server, Exchange, and Group Policy Objects (GPOs)**.</li>
+                                    <li>Designed and deployed necessary infrastructure upgrades to enhance performance and stability.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 9. Europ Assistance (Concurrent/Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">May 2011 - Sep 2011</span>
+                                <h4 class="text-xl font-bold text-neutral-800">NETWORK/SYSTEMS ADMINISTRATOR</h4>
+                                <p class="text-neutral-600">EUROP ASSISTANCE BRAZIL LTDA.</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Coordinated and negotiated with hardware and software vendors for system continuity.</li>
+                                    <li>Executed equipment replacement, upgrade, and relocation projects.</li>
+                                    <li>Implemented virtualization solutions within the **Hyper-V environment**.</li>
+                                    <li>Administered core services including **Windows 2003/2008R2, Exchange 2003, Active Directory (A.D.)**, and file sharing/GPOs.</li>
+                                    <li>Managed software installation and servers/systems management/upgrades (**WSUS/SCCM/NAGIOS**).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 10. Allianz Seguros S.A. -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">May 2008 – May 2011</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SYSTEM SERVER ADMINISTRATOR</h4>
+                                <p class="text-neutral-600">Allianz Seguros S.A.</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Administered **Windows Server and Exchange environments** supporting approximately 1,100 users.</li>
+                                    <li>Spearheaded a major consolidation project, **virtualizing 237 of 250 servers** using VMware.</li>
+                                    <li>Managed hardware repurposing to create dedicated homologation and lab environments.</li>
+                                    <li>Designed and deployed the **Disaster Recovery Plan (DRP)**, leveraging upgraded storage systems.</li>
+                                    <li>Led successful deployments of **SCCM/SCOM** and managed overall datacenter operations.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 11. Firmenich & Cia Ltda (Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Nov 2007 – May 2008</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SENIOR INFORMATION SPECIALIST</h4>
+                                <p class="text-neutral-600">Firmenich & Cia Ltda</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Provided specialized support for servers, network printers, and user environments.</li>
+                                    <li>Led local **network upgrades** and projects related to IT outsourcing.</li>
+                                    <li>Managed software deployment processes and provided workstation support.</li>
+                                    <li>Coordinated and negotiated with vendors for equipment replacement cycles.</li>
+                                    <li>Administered **Windows Server and core network services** for the facility.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 12. IBM Brazil -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Mar 2005 – Nov 2007</span>
+                                <h4 class="text-xl font-bold text-neutral-800">WINDOWS SERVER ADMINISTRATOR</h4>
+                                <p class="text-neutral-600">IBM Brazil</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Managed vast global Windows Server environments, supporting approximately **4,600 servers** worldwide.</li>
+                                    <li>Led implementation and deployment of **VMware ESX virtualization** projects.</li>
+                                    <li>Coordinated all datacenter actions and maintenance schedules with external vendors.</li>
+                                    <li>Administered legacy and modern Windows networks (**NT/2000/2003**) globally.</li>
+                                    <li>Supported installation, version control, and upgrades for critical system software.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 13. Esso Brasileira de Petróleo (Short Contract) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Sep 2004 – Feb 2005</span>
+                                <h4 class="text-xl font-bold text-neutral-800">HELP DESK ANALYST</h4>
+                                <p class="text-neutral-600">Esso Brasileira de Petróleo</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Provided high-level **trilingual support (English, Spanish, Portuguese)** to internal customers.</li>
+                                    <li>Installed and configured network printing services for multiple user groups.</li>
+                                    <li>Supported users on the **Office suite and Lotus Notes** application platform.</li>
+                                    <li>Delivered essential workstation and application support services.</li>
+                                    <li>Managed and ensured high quality of internal customer service delivery.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 14. FM do Brazil -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Feb 2002 – Sep 2003</span>
+                                <h4 class="text-xl font-bold text-neutral-800">INFORMATION SPECIALIST</h4>
+                                <p class="text-neutral-600">FM do Brazil</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Managed regional support operations for Latin America and **Windows networks**.</li>
+                                    <li>Led device management strategy and large-scale software deployment projects.</li>
+                                    <li>Supervised and directed the activities of technical support personnel.</li>
+                                    <li>Upgraded and maintained communication links and network equipment.</li>
+                                    <li>Delivered formal staff training and daily technical support.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 15. Xerox Comércio e Indústria (Dates Adjusted) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Feb 2000 – Feb 2002</span>
+                                <h4 class="text-xl font-bold text-neutral-800">TECHNICAL SUPPORT ANALYST PL</h4>
+                                <p class="text-neutral-600">Xerox Comércio e Indústria</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Delivered critical client support and managed project deployments at client sites.</li>
+                                    <li>Provided expert support for **Office suite and specialized graphics software**.</li>
+                                    <li>Installed and configured complex enterprise equipment.</li>
+                                    <li>Managed internal and external customer service relationships.</li>
+                                    <li>Designed and deployed customized technical solutions for clients.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 16. Tektronix Indústria e Comércio (Dates Adjusted) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Jun 1997 – Feb 2000</span>
+                                <h4 class="text-xl font-bold text-neutral-800">TECHNICAL SUPPORT ANALYST</h4>
+                                <p class="text-neutral-600">Tektronix Indústria e Comércio</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Supported and maintained the **Windows NT Server** environment and related print services.</li>
+                                    <li>Provided training and supervision for technical staff.</li>
+                                    <li>Installed and configured various software packages and network infrastructure.</li>
+                                    <li>Delivered comprehensive commercial and technical support services.</li>
+                                    <li>Managed the deployment of technology solutions for clients.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 17. Shar Acessoria (Internship) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">May 1996 – Aug 1996</span>
+                                <h4 class="text-xl font-bold text-neutral-800">SYSTEMS ANALYST (Internship)</h4>
+                                <p class="text-neutral-600">Shar Acessoria</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Contributed to software development in both server and mainframe environment.</li>
+                                    <li>Utilized **FOCUS and SQL** tools for data manipulation and systems development.</li>
+                                    <li>Actively participated in system analysis and design discussions.</li>
+                                    <li>Gained foundational understanding of software development lifecycle in a professional environment.</li>
+                                    <li>Assisted senior analysts with system documentation and testing.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 18. WIT Tour (Early Role) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Feb 1994 – Nov 1994</span>
+                                <h4 class="text-xl font-bold text-neutral-800">COMPUTER TECHNICIAN - ACCOUNTING AREA</h4>
+                                <p class="text-neutral-600">WIT Tour</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Administered early networks, including **Novell and Windows Server/Workstation** environments.</li>
+                                    <li>Provided technical support for the Integrated Tourism Software and accounting systems.</li>
+                                    <li>Responsible for the installation and configuration of user workstations.</li>
+                                    <li>Assisted the accounting department with technical system issues.</li>
+                                    <li>Gained hands-on experience with early network protocols and server management.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 19. MaxiArte (First Role) -->
+                    <div class="timeline-item mb-8 pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-lg border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <span class="text-sm font-medium text-blue-600">Apr 1993 – Oct 1993</span>
+                                <h4 class="text-xl font-bold text-neutral-800">DATA DIGITIZER</h4>
+                                <p class="text-neutral-600">MaxiArte</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 py-4">
+                                    <li>Validated and accurately entered information into the marketing database.</li>
+                                    <li>Ensured data integrity and quality control for marketing materials.</li>
+                                    <li>Worked closely with the marketing team on data projects.</li>
+                                    <li>Developed attention to detail in high-volume data handling tasks.</li>
+                                    <li>Provided foundational support for digital information management processes.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Skills Deep Dive Section (UPDATED) -->
+            <section id="skills" class="content-section hidden bg-white p-6 md:p-8 rounded-xl shadow-lg border border-neutral-200">
+                <h3 class="text-2xl font-bold text-blue-700 mb-4">Skills Deep Dive: Core Domains</h3>
+                <p class="text-base md:text-lg text-neutral-700 mb-8">
+                    This visualization and breakdown show expertise across six key domains, demonstrating a comprehensive history from foundational infrastructure to modern hybrid cloud and security architecture.
+                </p>
+                
+                <div class="chart-container mb-12">
+                    <canvas id="skillsChart"></canvas>
+                </div>
+
+                <div class="space-y-6">
+
+                    <!-- Skill 1: Cloud & Endpoint Management -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">☁️ Cloud & Endpoint Management</h4>
+                                <p class="text-neutral-600 text-sm mt-1">Microsoft Azure, Intune, SCCM, Autopilot, Office 365, AWS</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Platforms & Services:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>**Microsoft Azure** (IaaS, PaaS, Intune, Autopilot, CMG) & **AWS** (EC2, S3, IAM – project-level exposure)</li>
+                                    <li>**Microsoft 365** (Exchange Online, OneDrive, Teams, Office Apps)</li>
+                                    <li>**SCCM (Configuration Manager)** – full lifecycle deployment, packaging, reporting</li>
+                                    <li>Intel EMA (Endpoint Management Assistant) – design, implementation, administration</li>
+                                    <li>Dell TechDirect & SupportAssist – deployment, automation, and asset management</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Key Capabilities:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>Application packaging and deployment via Intune & SCCM</li>
+                                    <li>**Autopilot** configuration for zero-touch provisioning</li>
+                                    <li>CMG and hybrid cloud gateway design</li>
+                                    <li>Endpoint compliance and policy enforcement</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 2: Infrastructure & Virtualization -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">🖥️ Infrastructure & Virtualization</h4>
+                                <p class="text-neutral-600 text-sm mt-1">Windows Server, VMware, Hyper-V, Active Directory, DRP</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Technologies:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>**Windows Server** (NT 4.0 through 2025), Active Directory, DNS, DHCP, GPO</li>
+                                    <li>**VMware ESX/ESXi** (2.x to 7.x) & **Microsoft Hyper-V**</li>
+                                    <li>Disaster Recovery Planning (DRP) and implementation</li>
+                                    <li>Storage architecture and SAN/NAS integration</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Key Projects:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>**Virtualized 237 of 250 servers at Allianz** (95% reduction in physical footprint).</li>
+                                    <li>Managed global server environments (**4600+ servers** at IBM).</li>
+                                    <li>Built homologation and lab environments from decommissioned infrastructure.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skill 3: Security & Compliance -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">🔐 Security & Compliance</h4>
+                                <p class="text-neutral-600 text-sm mt-1">ITIL, Change Management, Fortinet NSE, SCOM, Audits</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Tools & Frameworks:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>**ITIL** (incident, change, problem management, audit readiness)</li>
+                                    <li>Fortinet Network Security Expert (NSE) experience</li>
+                                    <li>Microsoft SCOM & Orchestrator</li>
+                                    <li>Six Sigma Yellow Belt – process optimization and quality assurance</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Key Capabilities:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>Internal/external audit preparation and remediation</li>
+                                    <li>Coordinated and chaired Change Management Committee (Softtek)</li>
+                                    <li>Security policy implementation across hybrid environments</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 4: Leadership & Project Management -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">🧑‍🤝‍🧑 Leadership & Project Management</h4>
+                                <p class="text-neutral-600 text-sm mt-1">ITIL, Agile/Scrum, Vendor Negotiation, Team Leadership, SAP</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Methodologies:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>**ITIL** (incident, change, and problem management)</li>
+                                    <li>**Agile/Scrum** (project coordination, sprint tracking, documentation)</li>
+                                    <li>Six Sigma (process improvement and quality control)</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Key Responsibilities:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>Managed teams of analysts, technicians, and contractors across multiple companies.</li>
+                                    <li>Coordinated hardware/software vendor negotiations and service contracts (ISP, Amil, Kipany).</li>
+                                    <li>Led cross-functional projects, including ERP (**SAP**) implementation management.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 5: Systems & Tools -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">🧰 Systems & Tools</h4>
+                                <p class="text-neutral-600 text-sm mt-1">PowerShell, VBScript, SQL, SCCM, SCOM, Novell, Linux</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Scripting & Automation:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>**PowerShell** (deployment automation, task sequencing, reporting)</li>
+                                    <li>**VBScript** (HTA interfaces for SCCM task sequences)</li>
+                                    <li>SQL (basic queries, reporting integration)</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Legacy & Cross-Platform:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>**Novell NetWare, Lotus Notes, MVS, Clipper, DBase III**</li>
+                                    <li>Intermediate Linux (RedHat, Debian) and basic UNIX exposure (HP-UX, AIX, Solaris)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skill 6: Networking & Telephony -->
+                    <div class="timeline-item pl-8 relative">
+                        <div class="timeline-dot"></div>
+                        <div class="timeline-card bg-white rounded-xl shadow-md border border-neutral-200 overflow-hidden">
+                            <div class="timeline-card-header p-4 cursor-pointer hover:bg-neutral-50" onclick="toggleJobDetails(this)">
+                                <h4 class="text-xl font-bold text-neutral-800">🌐 Networking & Telephony</h4>
+                                <p class="text-neutral-600 text-sm mt-1">VoIP (Cisco/3CX), LAN/WAN Design, SIP Circuits, Print Services</p>
+                            </div>
+                            <div class="timeline-card-body px-4 border-t border-neutral-200">
+                                <h5 class="font-bold text-neutral-700 mt-4">Technologies:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm">
+                                    <li>VoIP solutions (**Cisco VoIP, 3CX IP PBX**) and E1/SIP circuits</li>
+                                    <li>LAN/WAN design, network monitoring, and diagnostics</li>
+                                    <li>Administered network services and print services (including outsourcing projects)</li>
+                                </ul>
+                                <h5 class="font-bold text-neutral-700 mt-4">Key Projects:</h5>
+                                <ul class="list-disc list-outside space-y-1 text-neutral-700 pl-5 text-sm pb-4">
+                                    <li>Designed and deployed VoIP solutions (Cisco/Teams) at Messer Gases.</li>
+                                    <li>Implemented 3CX IP PBX systems for multiple consulting clients.</li>
+                                    <li>Managed network segmentation and secure remote access implementation.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Education & Certifications Section -->
+            <section id="education" class="content-section hidden bg-white p-6 md:p-8 rounded-xl shadow-lg border border-neutral-200">
+                <h3 class="text-2xl font-bold text-blue-700 mb-6">Education & Certifications</h3>
+                <p class="text-base md:text-lg text-neutral-700 mb-8">
+                    My foundational degrees are complemented by extensive project management specializations and continuous professional development, focusing on modern cloud and security best practices.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Formal Education -->
+                    <div>
+                        <h4 class="text-xl font-bold text-neutral-700 mb-4">Formal Education</h4>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-neutral-50 rounded-lg border border-neutral-200">
+                                <h5 class="font-bold">Post-Graduation in Project Management of Computer Networks (2002)</h5>
+                                <p class="text-neutral-600">Faculdades Associadas São Paulo - FASP</p>
+                            </div>
+                            <div class="p-4 bg-neutral-50 rounded-lg border border-neutral-200">
+                                <h5 class="font-bold">Post-Graduation in Systems Analysis & Design (2000)</h5>
+                                <p class="text-neutral-600">Universidade Paulista - UNIP</p>
+                            </div>
+                            <div class="p-4 bg-neutral-50 rounded-lg border border-neutral-200">
+                                <h5 class="font-bold">Bachelor’s Degree in Systems Analysis (1998)</h5>
+                                <p class="text-neutral-600">Universidade Paulista - UNIP</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Certifications & Training Column -->
+                    <div>
+                        <h4 class="text-xl font-bold text-neutral-700 mb-4">Certifications & Continuous Learning</h4>
+                        
+                        <h5 class="font-semibold text-neutral-600 mb-2">Acquired Certifications:</h5>
+                        <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 mb-6">
+                            <li>**EF SET English Certificate – C1 Advanced** (Fluent)</li>
+                            <li>**Six Sigma Yellow Belt**</li>
+                            <!-- Note: The courses below were in the original list but are better suited for the "Training" section as they are not formal certifications -->
+                        </ul>
+
+                        <h5 class="font-semibold text-neutral-600 mb-2">Certifications In Progress:</h5>
+                        <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5 mb-6">
+                            <li>**AZ-900** (Microsoft Azure Fundamentals)</li>
+                            <li>**MD-102** (Microsoft 365 Endpoint Administrator)</li>
+                        </ul>
+
+                        <h5 class="font-semibold text-neutral-600 mb-2">Key Training & Courses:</h5>
+                        <ul class="list-disc list-outside space-y-2 text-neutral-700 pl-5">
+                            <li>Microsoft Certified Systems Engineer (MCSE) Training</li>
+                            <li>Microsoft System Center 2007/2012 (SCCM/SCOM/MDT)</li>
+                            <li>ITIL V1/V3</li>
+                            <li>Fortinet NSE (Network Security Expert) Training</li>
+                            <li>Unified IP 7.01 (Training at San José - CA and Chicago - IL)</li>
+                            <li>VMWare Infrastructure & Administration</li>
+                            <li>Legacy Programming/Systems (HTML, DBase III, Clipper)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Global utility function for expanding/collapsing details
+        function toggleJobDetails(headerElement) {
+            const body = headerElement.nextElementSibling;
+            const item = headerElement.closest('.timeline-item');
+            
+            if (body.classList.contains('open')) {
+                body.classList.remove('open');
+                item.style.borderColor = '#d1d5db';
+            } else {
+                body.classList.add('open');
+                item.style.borderColor = '#2563eb';
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const contentSections = document.querySelectorAll('.content-section');
+            const skillsChartCanvas = document.getElementById('skillsChart');
+            const btnStrategicOverview = document.getElementById('btn-strategic-overview');
+            const btnInternationalFit = document.getElementById('btn-international-fit');
+            const llmOutputContainer = document.getElementById('llm-output-container');
+            const llmOutputTitle = document.getElementById('llm-output-title');
+            const llmOutputContent = document.getElementById('llm-output-content');
+            
+            // CANDIDATE DATA UPDATED: Full, expanded career context for LLM grounding.
+            const candidateData = {
+                summary: "Highly accomplished and results-driven IT Professional with over 30 years of experience specializing in IT Infrastructure Architecture, Endpoint Management, and large-scale IT Project Leadership. Proven expertise in designing, implementing, and administering complex global environments, including deep specialization in Microsoft Azure, Intune, SCCM (Endpoint Configuration Manager), and Windows Server. Adept at managing multi-disciplinary teams, overseeing global data center operations, ensuring ITIL compliance, and executing critical digital transformation projects, including ERP (SAP) implementations and tenant-to-tenant migrations. Fluent in English, Spanish, and Portuguese, and positioned for global project delivery.",
+                skills: "Microsoft Intune (MD-102 in progress), SCCM/MECM, Autopilot, Microsoft Azure (AZ-900 in progress), AWS, Office 365, Windows Server (2016-2022), Active Directory (AD), VMWare ESX/i, Hyper-V, ITIL V3, Project Management, SAP implementation, Trilingual (EN/ES/PT), Six Sigma Yellow Belt, Legacy: Windows NT 4.0, Novell Networks, MCSE.",
+                
+                // Full career context for LLM grounding the analysis across 30 years - NOW WITH 19 DETAILED ENTRIES
+                full_experience_context: "Career spans 30+ years (1993-Present). Recent Focus (2018-Present): Leading Azure, Intune, SCCM, and Autopilot migrations/admin for global enterprises (SBM Offshore, Messer Gases). Consulting & Project Management (2013-2018): Senior IT Consultant (Garcia Informática, 2015-2018) managed complex cloud migrations (Azure/AWS/O365), SCCM, and 3CX projects for diverse clients. Short-term contracts included Amil Assistência (HP tool deployment) and Softtek Tecnologia (Change Management/Deployment). Infrastructure & Project Leadership (2005-2012): Significant roles at Allianz (virtualized 237/250 servers, SCCM/SCOM, DRP), IBM (managed 4600 global servers, VMWare ESX), Kipany (IT Infra Manager, Hyper-V/VMware, SCCM), Europ Assistance (Hyper-V, SCCM), Firmenich (network upgrades), and Pearson (Sr. Project Manager, SCCM deployments). Foundational Experience (1993-2005): Roles at Esso (Trilingual Help Desk), FM do Brazil (Latin America support, Marimba/AD), Xerox, Tektronix (Windows NT Server 4.0, print services), Shar Acessoria (FOCUS/SQL), WIT Tour (Novell/Windows Network Admin), and MaxiArte. Every entry in the timeline now details 5 key responsibilities."
+            };
+
+            let skillsChart;
+            const apiKey = ""; // API Key placeholder for runtime injection
+            const apiUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=" + apiKey;
+
+            function showSection(targetId) {
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                document.getElementById(targetId).classList.remove('hidden');
+
+                navButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.dataset.target === targetId) {
+                        btn.classList.add('active');
+                    }
+                });
+
+                if (targetId === 'skills' && !skillsChart) {
+                    initSkillsChart();
+                }
+            }
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    showSection(button.dataset.target);
+                });
+            });
+
+            function initSkillsChart() {
+                if (skillsChartCanvas) {
+                    const ctx = skillsChartCanvas.getContext('2d');
+                    
+                    // NEW RADAR CHART DATA (6 points) based on updated categories
+                    const newLabels = [
+                        'Cloud & Endpoint Mgmt', 
+                        'Infrastructure & Virtualization', 
+                        'Security & Compliance', 
+                        'Networking & Telephony', 
+                        'Leadership & Project Mgmt',
+                        'Scripting & Automation'
+                    ];
+                    // Scores: 5 (max) for core focus, 4 for strong operational/historical expertise, 3 for solid foundational knowledge.
+                    const newData = [5, 5, 4, 3, 4, 4]; 
+                    
+                    skillsChart = new Chart(ctx, {
+                        type: 'radar',
+                        data: {
+                            labels: newLabels,
+                            datasets: [{
+                                label: 'Area of Expertise',
+                                data: newData,
+                                backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                                borderColor: 'rgba(37, 99, 235, 1)',
+                                borderWidth: 2,
+                                pointBackgroundColor: 'rgba(37, 99, 235, 1)',
+                                pointBorderColor: '#fff',
+                                pointHoverBackgroundColor: '#fff',
+                                pointHoverBorderColor: 'rgba(37, 99, 235, 1)'
+                            }]
+                        },
+                        options: {
+                            maintainAspectRatio: false,
+                            responsive: true,
+                            plugins: {
+                                legend: {
+                                    display: false
+                                },
+                                tooltip: {
+                                    callbacks: {
+                                        label: function(context) {
+                                            let label = context.dataset.label || '';
+                                            if (label) {
+                                                label += ': ';
+                                            }
+                                            if (context.parsed.r !== null) {
+                                                label += context.parsed.r + ' / 5';
+                                            }
+                                            return label;
+                                        }
+                                    }
+                                }
+                            },
+                            scales: {
+                                r: {
+                                    angleLines: {
+                                        color: 'rgba(0, 0, 0, 0.1)'
+                                    },
+                                    grid: {
+                                        color: 'rgba(0, 0, 0, 0.1)'
+                                    },
+                                    pointLabels: {
+                                        font: {
+                                            size: 11
+                                        },
+                                        color: '#333'
+                                    },
+                                    ticks: {
+                                        backdropColor: 'transparent',
+                                        stepSize: 1,
+                                        max: 5,
+                                        min: 0
+                                    }
+                                }
+                            }
+                        }
+                    });
+                }
+            }
+            
+            async function generateContentWithRetry(payload, buttonElement) {
+                llmOutputContainer.classList.remove('hidden');
+                llmOutputContent.innerHTML = '<div class="flex items-center"><div class="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-500 mr-2"></div>Loading analysis...</div>';
+                
+                buttonElement.disabled = true;
+                buttonElement.classList.add('opacity-50', 'cursor-not-allowed');
+
+                const MAX_RETRIES = 3;
+                let delay = 1000;
+
+                for (let i = 0; i < MAX_RETRIES; i++) {
+                    try {
+                        const response = await fetch(apiUrl, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        if (!response.ok) {
+                            if (response.status === 429 && i < MAX_RETRIES - 1) {
+                                await new Promise(resolve => setTimeout(resolve, delay));
+                                delay *= 2;
+                                continue;
+                            }
+                            throw new Error(`API call failed with status: ${response.status}`);
+                        }
+
+                        const result = await response.json();
+                        const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+
+                        if (text) {
+                            return text;
+                        } else {
+                            throw new Error("Received empty response or malformed data from API.");
+                        }
+
+                    } catch (error) {
+                        console.error('Gemini API request failed:', error);
+                    }
+                }
+                
+                return "Analysis generation failed after multiple retries. Please try again.";
+            }
+
+            // --- Strategic Overview Feature ---
+            btnStrategicOverview.addEventListener('click', async () => {
+                const button = btnStrategicOverview;
+                llmOutputTitle.textContent = "Strategic Executive Overview";
+                
+                const systemPrompt = "You are a professional executive summary writer. Take the provided resume data and create a single, concise, and high-impact paragraph (max 5 sentences) focusing on the candidate's strategic impact, modernization experience (cloud/Intune), and leadership ability. Explicitly state the total experience time is 'over 30 years' and clearly summarize the full career scope from foundational IT infrastructure to modern cloud architecture. Explicitly mention the diverse project portfolio with major clients and note that the highly granular timeline (19 distinct roles) adds exceptional depth, and every experience point is detailed with 5 key responsibilities for maximum clarity.";
+                const userQuery = `Generate an executive overview for this candidate. Key Summary: ${candidateData.summary}. Full Career Context: ${candidateData.full_experience_context}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                const resultText = await generateContentWithRetry(payload, button);
+                llmOutputContent.innerHTML = resultText.replace(/\n/g, '<br>');
+                
+                button.disabled = false;
+                button.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
+
+            // --- International Project Fit Analysis Feature ---
+            btnInternationalFit.addEventListener('click', async () => {
+                const button = btnInternationalFit;
+                llmOutputTitle.textContent = "International Project Fit Analysis (U.S. Focus)";
+                
+                const systemPrompt = "You are an international talent analyst. Based on the provided candidate data and full career context, draft a short analysis (4 concise, powerful bullet points) detailing why this candidate is an excellent fit for U.S. or global project teams. Ensure the analysis highlights the strong foundation built over 30 years in infrastructure (from Windows NT/Novell to Azure/Intune/SCCM), extensive project governance (ITIL/SAP/SCRUM), trilingual capability (EN/ES/PT) for multi-site communication, and the proven ability to manage highly complex environments for major global companies like Allianz, IBM, and SBM Offshore. Emphasize the unique value of a highly granular 19-role timeline.";
+                const userQuery = `Analyze the fit for an international/U.S. role. Candidate Summary: ${candidateData.summary}. Full Career Context: ${candidateData.full_experience_context}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: userQuery }] }],
+                    systemInstruction: { parts: [{ text: systemPrompt }] },
+                };
+
+                const resultText = await generateContentWithRetry(payload, button);
+                
+                // Format the bullet points generated by the LLM into an HTML unordered list
+                const formattedContent = resultText.split('* ').filter(line => line.trim() !== '').map(line => `<li>${line.trim()}</li>`).join('');
+                llmOutputContent.innerHTML = `<ul class="list-disc list-inside space-y-2">${formattedContent}</ul>`;
+
+                button.disabled = false;
+                button.classList.remove('opacity-50', 'cursor-not-allowed');
+            });
+
+            // Show the summary section by default
+            showSection('summary');
+        });
+    </script>
+</body>
+</html>
